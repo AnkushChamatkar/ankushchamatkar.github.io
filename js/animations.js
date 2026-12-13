@@ -1,430 +1,305 @@
 /**
  * GSAP ANIMATIONS
- * Handles all scroll animations and interactions
+ * - Hero intro: name rises letter by letter, photo wipes in, and the
+ *   terminal "runs" the profile test suite line by line
+ * - Typed role rotator ("I test with ...")
+ * - Scroll reveals, counters, timeline line, pipeline, pyramid, tool logos
+ * - Mobile menu stagger and expandable experience details
+ * Everything is skipped for visitors who prefer reduced motion,
+ * and the page stays fully readable if GSAP fails to load.
  */
 
-gsap.registerPlugin(ScrollTrigger);
+(function () {
+  const root = document.documentElement;
+  const data = typeof portfolioData !== 'undefined' ? portfolioData : {};
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const showAll = () => root.classList.add('anim-ready');
 
-class AnimationManager {
-  constructor() {
-    this.init();
+  /* ---------- Scroll progress bar (works with or without GSAP) ---------- */
+  const progress = document.getElementById('scrollProgress');
+  if (progress) {
+    let ticking = false;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
   }
 
-  init() {
-    this.animateLoader();
-    this.animateScrollElements();
-    this.setupHoverEffects();
-    this.setupParallax();
+  /* ---------- Typed role rotator ---------- */
+  function startTyped() {
+    const el = document.getElementById('typedText');
+    const roles = data.typedRoles || [];
+    if (!el || roles.length < 2 || reduceMotion.matches) return;
+
+    let i = 0;
+    let chars = roles[0].length;
+    let deleting = true;
+
+    const tick = () => {
+      const word = roles[i];
+      if (deleting) {
+        chars--;
+        el.textContent = word.slice(0, chars);
+        if (chars <= 0) {
+          deleting = false;
+          i = (i + 1) % roles.length;
+          return setTimeout(tick, 250);
+        }
+        return setTimeout(tick, 32);
+      }
+      const next = roles[i];
+      chars++;
+      el.textContent = next.slice(0, chars);
+      if (chars >= next.length) {
+        deleting = true;
+        return setTimeout(tick, 1900);
+      }
+      setTimeout(tick, 65);
+    };
+    setTimeout(tick, 1600);
   }
 
-  // ===== LOADER ANIMATION =====
-
-  animateLoader() {
-    const loader = document.getElementById('pageLoader');
-    if (!loader || loader.classList.contains('hidden')) return;
-
-    const tl = gsap.timeline({ defaults: { duration: 0.8 } });
-
-    tl.from('.loader-icon', {
-      opacity: 0,
-      scale: 0.5,
-      duration: 0.6
-    })
-    .from('.loader-name', {
-      opacity: 0,
-      y: 20,
-      duration: 0.6
-    }, 0.1)
-    .from('.loader-subtitle', {
-      opacity: 0,
-      y: 20,
-      duration: 0.6
-    }, 0.2)
-    .from('.loader-status', {
-      opacity: 0,
-      y: 20,
-      duration: 0.6
-    }, 0.3)
-    .to('.page-loader', {
-      opacity: 0,
-      visibility: 'hidden',
-      duration: 0.8,
-      delay: 1.2
-    });
+  /* ---------- No GSAP? Show everything and stop here ---------- */
+  if (!window.gsap || !window.ScrollTrigger) {
+    showAll();
+    startTyped();
+    return;
   }
 
-  // ===== SCROLL ANIMATIONS =====
+  gsap.registerPlugin(ScrollTrigger);
 
-  animateScrollElements() {
-    // Hero animations
-    gsap.utils.toArray('.hero-title, .hero-subtitle, .hero-description, .hero-statement, .hero-cta').forEach((el) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 30,
-        duration: 0.8,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Grid items animation
-    gsap.utils.toArray('.grid-item').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.6,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.hero-visual',
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // About section animations
-    gsap.from('.about-text', {
-      opacity: 0,
-      x: -50,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: '.about',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    gsap.from('.about-stats', {
-      opacity: 0,
-      x: 50,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: '.about',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    // Stat cards staggered animation
-    gsap.utils.toArray('.stat-card').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.about-stats',
-          start: 'top 70%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Highlight items animation
-    gsap.utils.toArray('.highlight-item').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        x: -20,
-        duration: 0.5,
-        delay: index * 0.08,
-        scrollTrigger: {
-          trigger: '.about-highlights',
-          start: 'top 70%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Experience timeline animation
-    gsap.utils.toArray('.experience-item').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        x: index % 2 === 0 ? -50 : 50,
-        duration: 0.7,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.experience',
-          start: 'top 60%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Achievement cards animation
-    gsap.utils.toArray('.achievement-card').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 40,
-        duration: 0.6,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.achievements',
-          start: 'top 60%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Skills grid animation
-    gsap.utils.toArray('.skill-category').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        delay: index * 0.08,
-        scrollTrigger: {
-          trigger: '.skills',
-          start: 'top 60%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Automation section animations
-    gsap.from('.automation-flow', {
-      opacity: 0,
-      scale: 0.95,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: '.automation-flow',
-        start: 'top 70%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    gsap.from('.testing-pyramid', {
-      opacity: 0,
-      y: 50,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: '.testing-pyramid',
-        start: 'top 70%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    // Project cards animation
-    gsap.utils.toArray('.project-card').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 40,
-        duration: 0.6,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.projects',
-          start: 'top 60%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Learning cards animation
-    gsap.utils.toArray('.learning-card').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 40,
-        duration: 0.6,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.learning',
-          start: 'top 60%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Education cards animation
-    gsap.utils.toArray('.education-card').forEach((el, index) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 30,
-        duration: 0.6,
-        delay: index * 0.1,
-        scrollTrigger: {
-          trigger: '.education',
-          start: 'top 70%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Contact section animation
-    gsap.from('.contact-info', {
-      opacity: 0,
-      x: -50,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: '.contact',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    gsap.from('.contact-cta', {
-      opacity: 0,
-      x: 50,
-      duration: 0.8,
-      scrollTrigger: {
-        trigger: '.contact',
-        start: 'top 60%',
-        toggleActions: 'play none none reverse'
-      }
-    });
-
-    // Section title animations
-    gsap.utils.toArray('.section-title').forEach((el) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
-
-    // Section subtitle animations
-    gsap.utils.toArray('.section-subtitle').forEach((el) => {
-      gsap.from(el, {
-        opacity: 0,
-        y: 20,
-        duration: 0.6,
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse'
-        }
-      });
-    });
+  /* ---------- Split the hero name into letters ---------- */
+  const nameEl = document.getElementById('heroTitle');
+  if (nameEl && !nameEl.dataset.split) {
+    const text = nameEl.textContent.trim();
+    nameEl.setAttribute('aria-label', text);
+    nameEl.innerHTML = text.split(' ').map(word =>
+      `<span class="word" aria-hidden="true">${[...word].map(c =>
+        `<span class="char-wrap"><span class="char">${c}</span></span>`).join('')}</span>`
+    ).join(' ');
+    nameEl.dataset.split = 'true';
   }
 
-  // ===== HOVER EFFECTS =====
+  const mm = gsap.matchMedia();
 
-  setupHoverEffects() {
-    // Card hover effects
-    const cards = document.querySelectorAll('.experience-card, .achievement-card, .skill-category, .project-card, .learning-card, .education-card');
+  /* =========================================================
+     REDUCED MOTION: final states only
+     ========================================================= */
+  mm.add('(prefers-reduced-motion: reduce)', () => {
+    showAll();
+  });
 
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        gsap.to(card, {
-          y: -8,
-          boxShadow: '0 20px 40px rgba(0, 0, 0, 0.2)',
-          duration: 0.3
-        });
+  /* =========================================================
+     FULL MOTION
+     ========================================================= */
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    root.classList.add('gsap-on');
+
+    /* ---- Hero intro ---- */
+    const intro = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: startTyped });
+
+    intro
+      .from('.hero-name .char', { yPercent: 115, duration: .85, stagger: .035 })
+      .fromTo('.hero-photo picture',
+        { clipPath: 'inset(100% 0% 0% 0% round 26px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 26px)', duration: 1.1, ease: 'power4.inOut' }, 0)
+      .from('.hero-photo img', { scale: 1.25, duration: 1.4, ease: 'power3.out' }, 0)
+      .from('.photo-badge', { autoAlpha: 0, scale: .6, duration: .5, ease: 'back.out(2.5)' }, .9)
+      .from('[data-hero="fade"]', { autoAlpha: 0, y: 22, duration: .7, stagger: .09 }, .45);
+
+    showAll(); // GSAP now controls the hero's initial (hidden) states
+
+    /* ---- Terminal: the profile runs like a test suite ---- */
+    const term = document.querySelector('.terminal');
+    if (term) {
+      const cmd = term.querySelector('.t-cmd');
+      const full = cmd ? cmd.dataset.type || cmd.textContent : '';
+      const counter = { n: 0 };
+
+      const tt = gsap.timeline({
+        defaults: { ease: 'power2.out' },
+        scrollTrigger: { trigger: term, start: 'top 92%', once: true },
+        delay: .5
       });
 
-      card.addEventListener('mouseleave', () => {
-        gsap.to(card, {
-          y: 0,
-          boxShadow: 'none',
-          duration: 0.3
-        });
-      });
-    });
+      gsap.set(term.querySelectorAll('.t-line:not(:first-child)'), { autoAlpha: 0 });
+      if (cmd) cmd.textContent = '';
 
-    // Button hover effects
-    const buttons = document.querySelectorAll('.btn');
-    buttons.forEach(btn => {
-      btn.addEventListener('mouseenter', () => {
-        gsap.to(btn, {
-          scale: 1.05,
-          duration: 0.3
-        });
+      tt.from(term, { autoAlpha: 0, y: 30, duration: .7 })
+        .to(counter, {
+          n: full.length,
+          duration: full.length * .028,
+          ease: 'none',
+          onUpdate: () => { cmd.textContent = full.slice(0, Math.round(counter.n)); }
+        }, '-=.2')
+        .to(term.querySelector('.t-muted'), { autoAlpha: 1, duration: .25 }, '+=.15');
+
+      term.querySelectorAll('.t-test').forEach((line) => {
+        tt.fromTo(line, { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: .3 }, '+=.12')
+          .from(line.querySelector('.t-check'), { scale: 0, rotation: -60, duration: .4, ease: 'back.out(3)' }, '<.1');
       });
 
-      btn.addEventListener('mouseleave', () => {
-        gsap.to(btn, {
-          scale: 1,
-          duration: 0.3
-        });
-      });
-    });
-
-    // Skill item hover effects
-    const skillItems = document.querySelectorAll('.skill-item, .approach-tag, .tech-tag');
-    skillItems.forEach(item => {
-      item.addEventListener('mouseenter', () => {
-        gsap.to(item, {
-          scale: 1.1,
-          duration: 0.2
-        });
-      });
-
-      item.addEventListener('mouseleave', () => {
-        gsap.to(item, {
-          scale: 1,
-          duration: 0.2
-        });
-      });
-    });
-
-    // Stat card hover
-    const statCards = document.querySelectorAll('.stat-card');
-    statCards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
-        gsap.to(card, {
-          y: -6,
-          duration: 0.3
-        });
-      });
-
-      card.addEventListener('mouseleave', () => {
-        gsap.to(card, {
-          y: 0,
-          duration: 0.3
-        });
-      });
-    });
-  }
-
-  // ===== PARALLAX EFFECTS =====
-
-  setupParallax() {
-    // Parallax for hero visual
-    const heroVisual = document.querySelector('.hero-visual');
-    if (heroVisual) {
-      gsap.to('.grid-item', {
-        y: gsap.utils.unitize((index) => index * 10),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.hero',
-          start: 'top top',
-          end: 'bottom top',
-          scrub: 1,
-          markers: false
-        }
-      });
+      tt.to(term.querySelector('.t-summary'), { autoAlpha: 1, duration: .35 }, '+=.2')
+        .to(term.querySelector('.t-line:last-child'), { autoAlpha: 1, duration: .01 })
+        .from(term.querySelector('.t-success'), { scale: .6, duration: .5, ease: 'back.out(3)' }, '<');
     }
 
-    // Parallax for section backgrounds
-    gsap.to('.about::before', {
-      y: 100,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.about',
-        start: 'top center',
-        end: 'bottom center',
-        scrub: 2
-      }
+    /* ---- Generic scroll reveals ---- */
+    ScrollTrigger.batch('.reveal', {
+      start: 'top 90%',
+      once: true,
+      onEnter: batch => gsap.fromTo(batch,
+        { autoAlpha: 0, y: 30 },
+        { autoAlpha: 1, y: 0, duration: .75, ease: 'power3.out', stagger: .09, overwrite: true })
     });
-  }
-}
 
-// Initialize animations when page is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    new AnimationManager();
+    /* ---- Stat counters ---- */
+    document.querySelectorAll('.stat-card').forEach((card, i) => {
+      const num = card.querySelector('.count');
+      const target = parseInt(num.dataset.count, 10) || 0;
+      const obj = { v: 0 };
+      num.textContent = '0';
+      gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 90%', once: true } })
+        .from(card, { autoAlpha: 0, y: 26, duration: .6, delay: i * .08, ease: 'power3.out' })
+        .to(obj, {
+          v: target,
+          duration: target > 50 ? 1.6 : 1.1,
+          ease: 'power2.out',
+          onUpdate: () => { num.textContent = Math.round(obj.v); }
+        }, '<.15');
+    });
+
+    /* ---- Experience timeline line draws as you scroll ---- */
+    gsap.to('#timelineProgress', {
+      scaleY: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: '#experienceTimeline', start: 'top 70%', end: 'bottom 65%', scrub: .6 }
+    });
+
+    /* ---- Tool logos pop in ---- */
+    gsap.from('.tool', {
+      autoAlpha: 0,
+      y: 22,
+      scale: .92,
+      duration: .5,
+      ease: 'back.out(1.8)',
+      stagger: { each: .035, grid: 'auto', from: 'start' },
+      scrollTrigger: { trigger: '#toolsGrid', start: 'top 88%', once: true }
+    });
+
+    /* ---- Skill meters fill ---- */
+    gsap.set('.skill-meter span', { scaleX: 0 });
+    ScrollTrigger.batch('.skill-meter span', {
+      start: 'top 92%',
+      once: true,
+      onEnter: b => gsap.to(b, { scaleX: 1, duration: 1.2, ease: 'power2.out', stagger: .08 })
+    });
+
+    /* ---- Testing pyramid builds from the base ---- */
+    gsap.from('.pyramid-layer', {
+      scaleX: 0,
+      autoAlpha: 0,
+      duration: .7,
+      ease: 'power3.out',
+      stagger: { each: .18, from: 'end' },
+      scrollTrigger: { trigger: '.pyramid', start: 'top 85%', once: true }
+    });
+
+    /* ---- Mobile menu links slide in ---- */
+    const onMenu = (e) => {
+      if (!e.detail.open || window.innerWidth >= 1080) return;
+      gsap.fromTo('.nav-list li, .nav-menu-footer',
+        { autoAlpha: 0, y: 26 },
+        { autoAlpha: 1, y: 0, duration: .5, stagger: .045, ease: 'power3.out', overwrite: true });
+    };
+    document.addEventListener('portfolio:menu', onMenu);
+
+    /* ---- Experience details expand ---- */
+    const onDetails = (e) => {
+      const d = e.detail.el;
+      if (d.open) {
+        gsap.fromTo(d.querySelector('.details-body'),
+          { autoAlpha: 0, y: -10 },
+          { autoAlpha: 1, y: 0, duration: .4, ease: 'power2.out' });
+      }
+      ScrollTrigger.refresh();
+    };
+    document.addEventListener('portfolio:details', onDetails);
+
+    return () => {
+      root.classList.remove('gsap-on');
+      document.removeEventListener('portfolio:menu', onMenu);
+      document.removeEventListener('portfolio:details', onDetails);
+    };
   });
-} else {
-  new AnimationManager();
-}
 
-// Refresh ScrollTrigger on window resize
-window.addEventListener('resize', () => {
-  ScrollTrigger.getAll().forEach(trigger => trigger.refresh());
-});
+  /* ---- Pipeline: direction depends on screen size ---- */
+  mm.add({
+    desktop: '(min-width: 900px) and (prefers-reduced-motion: no-preference)',
+    mobile: '(max-width: 899px) and (prefers-reduced-motion: no-preference)',
+    reduce: '(prefers-reduced-motion: reduce)'
+  }, (ctx) => {
+    const { desktop, reduce } = ctx.conditions;
+    const steps = gsap.utils.toArray('.pipeline-step');
+    if (!steps.length) return;
+
+    if (reduce) {
+      steps.forEach(s => s.classList.add('is-done'));
+      gsap.set('#pipelineFill', { scaleX: 1, scaleY: 1 });
+      return;
+    }
+
+    let lastDone = -1;
+    const setDone = (progress) => {
+      const done = Math.floor(progress * (steps.length - 1) + .05);
+      if (done === lastDone) return;
+      steps.forEach((s, i) => {
+        const was = s.classList.contains('is-done');
+        const now = i <= done && progress > 0;
+        s.classList.toggle('is-done', now);
+        if (now && !was) {
+          gsap.fromTo(s.querySelector('.step-node'), { scale: .75 }, { scale: 1, duration: .5, ease: 'back.out(3)' });
+        }
+      });
+      lastDone = done;
+    };
+
+    gsap.fromTo('#pipelineFill',
+      desktop ? { scaleX: 0, scaleY: 1 } : { scaleY: 0, scaleX: 1 },
+      {
+        [desktop ? 'scaleX' : 'scaleY']: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#pipeline',
+          start: desktop ? 'top 80%' : 'top 70%',
+          end: desktop ? 'top 30%' : 'bottom 55%',
+          scrub: .5,
+          onUpdate: self => setDone(self.progress)
+        }
+      });
+
+    gsap.from(steps, {
+      autoAlpha: 0,
+      y: desktop ? 20 : 0,
+      x: desktop ? 0 : -16,
+      duration: .5,
+      stagger: .06,
+      ease: 'power2.out',
+      scrollTrigger: { trigger: '#pipeline', start: 'top 88%', once: true }
+    });
+
+    return () => steps.forEach(s => s.classList.remove('is-done'));
+  });
+
+  /* Recalculate trigger positions once fonts and images have loaded */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+
+  // Reduced motion: still let the role text appear (no rotation)
+  if (reduceMotion.matches) showAll();
+})();

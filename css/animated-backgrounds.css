@@ -1,531 +1,158 @@
-/* ===========================
-   ANIMATED SECTION BACKGROUNDS
-   No files needed - Pure CSS!
-   =========================== */
+/* =========================================================
+   ANIMATED-BACKGROUNDS.CSS  -  section-wise backgrounds
+   Each section gets its own surface so the page has rhythm:
+   hero (test grid) > about (alt) > experience (base) >
+   achievements (alt) > skills (base + grid) > automation
+   (dark pipeline band) > projects (alt) > learning (base) >
+   contact (green-tinted band)
+   ========================================================= */
 
-/* ===========================
-   HERO SECTION - Floating Particles
-   =========================== */
-
+/* ---------- HERO: graph-paper "test matrix" + soft glows ---------- */
 .hero {
-  position: relative;
-  background: var(--bg-primary);
+  background: var(--bg);
+  isolation: isolate;
 }
 
 .hero::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  z-index: -1;
   background-image:
-    radial-gradient(circle at 20% 50%, rgba(100, 100, 100, 0.1) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(100, 100, 100, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 40% 20%, rgba(100, 100, 100, 0.06) 0%, transparent 50%);
-  animation: heroGlow 8s ease-in-out infinite;
-  z-index: 0;
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 70% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 90% 70% at 70% 30%, #000 30%, transparent 80%);
+  animation: grid-pan 30s linear infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  right: -200px;
+  top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--pass-soft) 0%, transparent 65%);
+  filter: blur(10px);
+  animation: glow-drift 14s ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-@keyframes heroGlow {
-  0%, 100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-.hero .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   ABOUT SECTION - Animated Grid
-   =========================== */
-
+/* ---------- ABOUT: alt surface with dot texture ---------- */
 .about {
-  position: relative;
-  background: var(--bg-primary);
+  background-color: var(--bg-alt);
+  background-image: radial-gradient(var(--grid-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
 }
 
-.about::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(100, 100, 100, 0.02) 0px, rgba(100, 100, 100, 0.02) 1px, transparent 1px, transparent 50px),
-    repeating-linear-gradient(90deg, rgba(100, 100, 100, 0.02) 0px, rgba(100, 100, 100, 0.02) 1px, transparent 1px, transparent 50px);
-  animation: gridShift 20s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-}
+/* ---------- EXPERIENCE: base ---------- */
+.experience { background: var(--bg); }
 
-@keyframes gridShift {
-  0% {
-    background-position: 0 0, 0 0;
-  }
-  100% {
-    background-position: 50px 50px, 50px 50px;
-  }
-}
-
-[data-theme="light"] .about::before {
-  background-image:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.01) 0px, rgba(0, 0, 0, 0.01) 1px, transparent 1px, transparent 50px),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.01) 0px, rgba(0, 0, 0, 0.01) 1px, transparent 1px, transparent 50px);
-}
-
-.about .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   EXPERIENCE SECTION - Wave Effect
-   =========================== */
-
-.experience {
-  position: relative;
-  background: var(--bg-primary);
-}
-
-.experience::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    linear-gradient(90deg,
-      transparent 0%,
-      rgba(100, 100, 100, 0.05) 25%,
-      transparent 50%,
-      rgba(100, 100, 100, 0.05) 75%,
-      transparent 100%
-    );
-  background-size: 200% 100%;
-  animation: waveFlow 15s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes waveFlow {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
-}
-
-.experience .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   ACHIEVEMENTS SECTION - Pulse Glow
-   =========================== */
-
+/* ---------- ACHIEVEMENTS: alt with a top accent line ---------- */
 .achievements {
-  position: relative;
-  background: var(--bg-primary);
+  background: var(--bg-alt);
 }
-
 .achievements::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(100, 100, 100, 0.1) 0%, transparent 70%);
-  transform: translate(-50%, -50%);
-  animation: pulseGlow 4s ease-in-out infinite;
-  z-index: 0;
-  pointer-events: none;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pass), transparent);
+  opacity: .5;
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    transform: translate(-50%, -50%) scale(1);
-    opacity: 0.5;
-  }
-  50% {
-    transform: translate(-50%, -50%) scale(1.3);
-    opacity: 0.3;
-  }
-}
-
-.achievements .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   SKILLS SECTION - Gradient Shift
-   =========================== */
-
+/* ---------- SKILLS: base with faint corner grid ---------- */
 .skills {
-  position: relative;
-  background: var(--bg-primary);
+  background: var(--bg);
+  isolation: isolate;
 }
-
 .skills::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(45deg,
-    transparent 0%,
-    rgba(100, 100, 100, 0.03) 25%,
-    transparent 50%,
-    rgba(100, 100, 100, 0.03) 75%,
-    transparent 100%
-  );
-  background-size: 200% 200%;
-  animation: gradientShift 15s ease infinite;
-  z-index: 0;
-  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 0% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 60% 50% at 0% 0%, #000 10%, transparent 75%);
 }
 
-@keyframes gradientShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-.skills .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   AUTOMATION SECTION - Floating Orbs
-   =========================== */
-
+/* ---------- AUTOMATION: dark "CI pipeline" band (both themes) ---------- */
 .automation {
-  position: relative;
-  background: var(--bg-primary);
+  --band-bg: #0B1F2E;
+  --band-surface: #10293B;
+  --band-text: #E8F1F8;
+  --band-muted: #9DB4C7;
+  --band-accent: #3DD68C;
+  background:
+    radial-gradient(ellipse 70% 60% at 100% 100%, rgba(61, 214, 140, .14), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 0% 0%, rgba(122, 167, 255, .12), transparent 70%),
+    var(--band-bg);
+  color: var(--band-text);
+  isolation: isolate;
+}
+
+[data-theme="light"] .automation {
+  --band-bg: #0F2A40;
+  --band-surface: #15364F;
 }
 
 .automation::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 20%;
-  left: 10%;
-  width: 200px;
-  height: 200px;
-  background: radial-gradient(circle, rgba(100, 100, 100, 0.08) 0%, transparent 70%);
-  animation: float 8s ease-in-out infinite;
-  z-index: 0;
-  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 14px);
 }
 
-.automation::after {
-  content: '';
-  position: absolute;
-  bottom: 20%;
-  right: 10%;
-  width: 250px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(100, 100, 100, 0.06) 0%, transparent 70%);
-  animation: float 10s ease-in-out infinite reverse;
-  z-index: 0;
-  pointer-events: none;
-}
+.automation .section-title { color: var(--band-text); }
+.automation .section-title::after { background: var(--band-accent); }
+.automation .section-lede { color: var(--band-muted); }
+.automation :focus-visible { outline-color: #9BC0FF; }
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-30px);
-  }
-}
+/* ---------- PROJECTS: alt ---------- */
+.projects { background: var(--bg-alt); }
 
-.automation .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   PROJECTS SECTION - Dot Matrix
-   =========================== */
-
-.projects {
-  position: relative;
-  background: var(--bg-primary);
-}
-
-.projects::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image:
-    radial-gradient(circle, rgba(100, 100, 100, 0.15) 1px, transparent 1px);
-  background-size: 40px 40px;
-  animation: dotsFloat 20s linear infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes dotsFloat {
-  0% {
-    transform: translate(0, 0);
-  }
-  100% {
-    transform: translate(40px, 40px);
-  }
-}
-
-.projects .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   LEARNING SECTION - Flowing Lines
-   =========================== */
-
+/* ---------- LEARNING: base with diagonal glow ---------- */
 .learning {
-  position: relative;
-  background: var(--bg-primary);
-}
-
-.learning::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
   background:
-    linear-gradient(90deg,
-      transparent,
-      rgba(100, 100, 100, 0.1) 50%,
-      transparent
-    ),
-    linear-gradient(180deg,
-      transparent,
-      rgba(100, 100, 100, 0.05) 50%,
-      transparent
-    );
-  background-size: 50px 50px;
-  animation: lineFlow 10s linear infinite;
-  z-index: 0;
-  pointer-events: none;
+    radial-gradient(ellipse 50% 40% at 100% 0%, var(--warn-soft), transparent 70%),
+    var(--bg);
 }
 
-@keyframes lineFlow {
-  0% {
-    background-position: 0 0, 0 0;
-  }
-  100% {
-    background-position: 50px 50px, 0 50px;
-  }
-}
-
-.learning .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   EDUCATION SECTION - Soft Fade
-   =========================== */
-
-.education {
-  position: relative;
-  background: var(--bg-primary);
-}
-
-.education::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(ellipse at center top, rgba(100, 100, 100, 0.08) 0%, transparent 60%);
-  animation: fadePulse 6s ease-in-out infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes fadePulse {
-  0%, 100% {
-    opacity: 0.5;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-.education .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   CONTACT SECTION - Spiral Glow
-   =========================== */
-
+/* ---------- CONTACT: green-tinted closing band ---------- */
 .contact {
-  position: relative;
-  background: var(--bg-primary);
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 120%, var(--pass-soft), transparent 70%),
+    var(--bg-alt);
+  isolation: isolate;
 }
-
 .contact::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 400px;
-  height: 400px;
-  background: conic-gradient(from 0deg,
-    rgba(100, 100, 100, 0.1) 0deg,
-    rgba(100, 100, 100, 0.05) 90deg,
-    rgba(100, 100, 100, 0.1) 180deg,
-    rgba(100, 100, 100, 0.05) 270deg,
-    rgba(100, 100, 100, 0.1) 360deg
-  );
-  transform: translate(-50%, -50%);
-  animation: spiralRotate 20s linear infinite;
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 70%);
+  mask-image: linear-gradient(to top, #000, transparent 70%);
 }
 
-@keyframes spiralRotate {
-  0% {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  100% {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
+/* ---------- Keyframes for background motion ---------- */
+@keyframes grid-pan {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 36px 36px, 36px 36px; }
 }
 
-.contact .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   FOOTER SECTION - Subtle Shimmer
-   =========================== */
-
-.footer {
-  position: relative;
-  background: var(--bg-secondary);
-}
-
-.footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.03) 50%,
-    transparent 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite;
-  z-index: 0;
-  pointer-events: none;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.footer .container {
-  position: relative;
-  z-index: 1;
-}
-
-/* ===========================
-   REDUCED MOTION - Accessibility
-   =========================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .about::before,
-  .experience::before,
-  .achievements::before,
-  .skills::before,
-  .automation::before,
-  .automation::after,
-  .projects::before,
-  .learning::before,
-  .education::before,
-  .contact::before,
-  .footer::before {
-    animation: none;
-  }
-}
-
-/* ===========================
-   RESPONSIVE - Optimize for Mobile
-   =========================== */
-
-@media (max-width: 768px) {
-  .hero::before {
-    background: radial-gradient(circle at 50% 50%, rgba(100, 100, 100, 0.08) 0%, transparent 50%);
-  }
-
-  .automation::before,
-  .automation::after {
-    display: none;
-  }
-
-  .projects::before {
-    background-size: 30px 30px;
-  }
-
-  .about::before,
-  .learning::before {
-    opacity: 0.5;
-  }
-}
-
-@media (max-width: 425px) {
-  .hero::before,
-  .about::before,
-  .experience::before {
-    opacity: 0.3;
-  }
-
-  .contact::before {
-    width: 250px;
-    height: 250px;
-  }
+@keyframes glow-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-60px, 50px, 0) scale(1.12); }
 }

@@ -1,86 +1,78 @@
 /**
  * THEME MANAGEMENT
- * Handles dark/light mode switching and persistence
+ * Day / night mode. The first visit follows the phone or computer
+ * setting; once the visitor taps the toggle, their choice is saved.
+ * (The initial theme is applied by a tiny script in <head> so the
+ * page never flashes in the wrong colours.)
  */
 
 class ThemeManager {
   constructor() {
     this.storageKey = 'portfolio-theme';
-    this.darkClass = 'dark';
-    this.lightClass = 'light';
+    this.root = document.documentElement;
+    this.toggleBtn = document.getElementById('themeToggle');
+    this.metaTheme = document.querySelector('meta[name="theme-color"]');
+    this.colors = { dark: '#0E1726', light: '#F3F6FA' };
     this.init();
   }
 
   init() {
-    // Get stored theme or use system preference
-    const storedTheme = localStorage.getItem(this.storageKey);
-    const systemPreference = this.getSystemTheme();
-    const theme = storedTheme || systemPreference || this.darkClass;
+    this.apply(this.current(), false);
 
-    this.setTheme(theme);
-
-    // Listen for theme toggle button
-    const themeToggle = document.getElementById('themeToggle');
-    if (themeToggle) {
-      themeToggle.addEventListener('click', () => this.toggleTheme());
+    if (this.toggleBtn) {
+      this.toggleBtn.addEventListener('click', () => this.toggle());
     }
 
-    // Listen for system theme changes
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem(this.storageKey)) {
-        this.setTheme(e.matches ? this.darkClass : this.lightClass);
-      }
-    });
+    // Follow the system setting live, unless the visitor picked a theme
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = (e) => {
+      if (!this.saved()) this.apply(e.matches ? 'light' : 'dark', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
   }
 
-  getSystemTheme() {
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      return this.darkClass;
+  current() {
+    return this.root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  saved() {
+    try { return localStorage.getItem(this.storageKey); } catch (e) { return null; }
+  }
+
+  apply(theme, persist) {
+    this.root.setAttribute('data-theme', theme);
+    if (persist) {
+      try { localStorage.setItem(this.storageKey, theme); } catch (e) { /* private mode */ }
     }
-    return this.lightClass;
-  }
-
-  setTheme(theme) {
-    const root = document.documentElement;
-
-    // Remove both classes and add the new one
-    root.classList.remove(this.darkClass, this.lightClass);
-    root.setAttribute('data-theme', theme);
-
-    // Store preference if not system default
-    if (theme !== this.getSystemTheme()) {
-      localStorage.setItem(this.storageKey, theme);
-    } else {
-      localStorage.removeItem(this.storageKey);
-    }
-
-    this.updateThemeIcon(theme);
-  }
-
-  toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-    const newTheme = currentTheme === this.darkClass ? this.lightClass : this.darkClass;
-    this.setTheme(newTheme);
-  }
-
-  updateThemeIcon(theme) {
-    const icon = document.getElementById('themeToggle');
-    if (icon) {
-      // Icon updates via CSS can be handled, but for now we leave it visual only
-      icon.setAttribute('aria-label', `Switch to ${theme === this.darkClass ? 'light' : 'dark'} mode`);
+    if (this.metaTheme) this.metaTheme.setAttribute('content', this.colors[theme]);
+    if (this.toggleBtn) {
+      this.toggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }
 
-  getCurrentTheme() {
-    return document.documentElement.getAttribute('data-theme') || 'dark';
+  toggle() {
+    const next = this.current() === 'dark' ? 'light' : 'dark';
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Circular "reveal" from the toggle button where the browser supports it
+    if (!document.startViewTransition || reduce || !this.toggleBtn) {
+      this.apply(next, true);
+      return;
+    }
+
+    const rect = this.toggleBtn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    const transition = document.startViewTransition(() => this.apply(next, true));
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {});
   }
 }
 
-// Initialize theme manager when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => {
-    new ThemeManager();
-  });
-} else {
-  new ThemeManager();
-}
+window.themeManager = new ThemeManager();

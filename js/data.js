@@ -13,14 +13,37 @@ const portfolioData = {
     location: "Pune, Maharashtra, India",
     email: "ankushchamatkar0041@gmail.com",
     phone: "+91-9325183920",
-    linkedin: "https://www.linkedin.com/in/ankushdiwakar-c-a10452248",
+    linkedin: "https://www.linkedin.com/in/ankush-diwakar-c-a10452248/",
     github: "#",
-    resumeFile: "./assets/resume/resume.pdf"
+    resumeFile: "./assets/resume/Ankush_Diwakar_Resume.pdf"  // replace this PDF to update your resume everywhere
   },
 
   summary: "Senior Test Engineer with 3+ years of professional experience in Black Box Testing, Automation Testing, and API/Web Service Testing. I specialize in designing and executing comprehensive test strategies, building scalable automation frameworks, and ensuring high-quality software releases through meticulous testing and quality engineering practices.",
 
   heroStatement: "Building reliable software through intelligent test automation, engineering discipline, and a continuous focus on quality.",
+
+  // Rotating text in the hero ("I test with ...")
+  typedRoles: [
+    "Selenium + Java",
+    "TestNG + Maven",
+    "Postman for APIs",
+    "Appium on mobile",
+    "Jenkins pipelines",
+    "Playwright + TypeScript"
+  ],
+
+  // The animated test run in the hero
+  heroTerminal: {
+    command: "mvn test -Dsuite=AnkushProfile",
+    tests: [
+      { name: "ExperienceTest", desc: "3+ years in QA", time: "0.42s" },
+      { name: "AutomationTest", desc: "Selenium, Java, TestNG", time: "1.08s" },
+      { name: "ApiTest", desc: "Postman, REST APIs", time: "0.61s" },
+      { name: "RegressionTest", desc: "30% less manual effort", time: "0.87s" },
+      { name: "CoverageTest", desc: "100% requirements covered", time: "0.35s" }
+    ],
+    summary: "Tests run: 500+, Failures: 0, Skipped: 0"
+  },
 
   about: {
     title: "About Me",
@@ -152,14 +175,16 @@ const portfolioData = {
       title: "30% Reduction in Manual Testing Time",
       description: "Automated key regression scenarios, significantly reducing manual testing effort and accelerating release cycles.",
       category: "Automation",
-      impact: "Time Savings"
+      impact: "Time Savings",
+      metric: "30%"
     },
     {
       id: 2,
       title: "100% Business Requirement Coverage",
       description: "Ensured comprehensive test case coverage for high-priority features, maintaining zero-defect releases.",
       category: "Quality",
-      impact: "Coverage"
+      impact: "Coverage",
+      metric: "100%"
     },
     {
       id: 3,
@@ -188,41 +213,49 @@ const portfolioData = {
     automation: {
       title: "Test Automation",
       level: "Advanced",
+      score: 90,
       items: ["Selenium WebDriver", "Java", "TestNG", "Maven", "Appium", "POM Framework", "Data-Driven Testing"]
     },
     programming: {
       title: "Programming & Languages",
       level: "Intermediate",
+      score: 70,
       items: ["Core Java", "JavaScript", "HTML", "CSS", "OOPS Concepts", "Collection Framework"]
     },
     apiTesting: {
       title: "API & Web Service Testing",
       level: "Experienced",
+      score: 80,
       items: ["Postman", "REST APIs", "API Validation", "Request/Response Testing"]
     },
     functionalTesting: {
       title: "Functional Testing",
       level: "Advanced",
+      score: 90,
       items: ["Functional Testing", "Regression Testing", "Smoke Testing", "Retesting", "End-to-End Testing"]
     },
     specializedTesting: {
       title: "Specialized Testing",
       level: "Experienced",
+      score: 80,
       items: ["Non-Functional Testing", "Globalization Testing", "VR/AR Testing", "Cross-Platform Testing", "Compatibility Testing"]
     },
     cicd: {
       title: "CI/CD & Tools",
       level: "Experienced",
+      score: 80,
       items: ["Jenkins", "Git/GitHub", "JIRA", "Maven", "Build Automation"]
     },
     database: {
       title: "Database & Backend",
       level: "Working Knowledge",
+      score: 60,
       items: ["SQL Server", "MySQL", "Database Testing"]
     },
     methodologies: {
       title: "Methodologies & Practices",
       level: "Advanced",
+      score: 90,
       items: ["Agile/Scrum", "STLC", "SDLC", "Black Box Testing", "Defect Management"]
     }
   },
@@ -297,7 +330,7 @@ const portfolioData = {
       description: "Expanding modern browser automation capabilities with Playwright, TypeScript, and JavaScript.",
       keyPoints: [],
       startDate: "2024",
-      icon: "automation"
+      icon: "playwright"
     },
     {
       id: 2,
@@ -308,7 +341,7 @@ const portfolioData = {
       description: "Building strong foundations in TypeScript for type-safe automation scripting.",
       keyPoints: [],
       startDate: "2024",
-      icon: "code"
+      icon: "typescript"
     },
     {
       id: 3,
@@ -319,7 +352,7 @@ const portfolioData = {
       description: "Deepening JavaScript skills for modern automation frameworks and scripting.",
       keyPoints: [],
       startDate: "2024",
-      icon: "code"
+      icon: "javascript"
     }
   ],
 
@@ -333,6 +366,39 @@ const portfolioData = {
       year: "2022",
       duration: "July 2019 - August 2022"
     }
+  ],
+
+  // Tool logos shown in the Skills section (icons live in assets/icons/)
+  tools: [
+    { name: "Selenium", icon: "selenium" },
+    { name: "Java", icon: "java" },
+    { name: "TestNG", icon: "testng" },
+    { name: "Maven", icon: "maven" },
+    { name: "Appium", icon: "appium" },
+    { name: "Postman", icon: "postman" },
+    { name: "JIRA", icon: "jira" },
+    { name: "Jenkins", icon: "jenkins" },
+    { name: "Git", icon: "git" },
+    { name: "GitHub", icon: "github", invertDark: true },
+    { name: "MySQL", icon: "mysql" },
+    { name: "SQL Server", icon: "microsoftsqlserver" },
+    { name: "JavaScript", icon: "javascript" },
+    { name: "HTML5", icon: "html5" },
+    { name: "CSS3", icon: "css3" },
+    { name: "Linux", icon: "linux" },
+    { name: "Zoho", icon: "zoho" },
+    { name: "Playwright", icon: "playwright" }
+  ],
+
+  // Automation pipeline (How I automate section)
+  pipeline: [
+    { label: "Test strategy", desc: "Scope, risks, priorities", icon: "strategy" },
+    { label: "Test design", desc: "Scenarios and test data", icon: "design" },
+    { label: "Framework", desc: "POM, TestNG, Maven", icon: "framework" },
+    { label: "UI + API", desc: "Selenium and Postman", icon: "api" },
+    { label: "CI/CD", desc: "Jenkins runs every build", icon: "cicd" },
+    { label: "Reporting", desc: "Clear results and defects", icon: "report" },
+    { label: "Quality", desc: "Confident releases", icon: "quality" }
   ],
 
   statistics: {

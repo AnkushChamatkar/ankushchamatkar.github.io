@@ -3,294 +3,306 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ankush Diwakar | Senior Test Engineer | QA Automation</title>
   <meta name="description"
-    content="Ankush Diwakar - Senior Test Engineer | QA Automation | Test Strategy | Quality Engineering">
-  <meta name="keywords" content="QA, Test Engineer, Automation, Selenium, TestNG, Java">
+    content="Ankush Diwakar - Senior Test Engineer with 3+ years in QA automation, Selenium with Java, TestNG, API testing and test strategy.">
+  <meta name="keywords" content="QA, Senior Test Engineer, Automation Testing, Selenium, TestNG, Java, Postman, API Testing, Playwright">
   <meta name="author" content="Ankush Diwakar Chamatkar">
+  <meta name="theme-color" content="#0E1726">
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Ankush Diwakar - Senior Test Engineer">
+  <!-- Open Graph / social preview -->
+  <meta property="og:title" content="Ankush Diwakar | Senior Test Engineer">
   <meta property="og:description"
     content="Building reliable software through intelligent test automation and quality engineering.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ankushchamatkar.github.io/">
+  <meta property="og:image" content="https://ankushchamatkar.github.io/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <title>Ankush Diwakar | Senior Test Engineer | QA Automation</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1726'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%233DD68C' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
-  <!-- Modern Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap"
-    rel="stylesheet">
+  <!-- Apply saved / system theme before first paint (prevents a flash of the wrong theme) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var t = null;
+      try { t = localStorage.getItem('portfolio-theme'); } catch (e) { }
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', t);
+      root.classList.add('js');
+      // Safety net: if animations never start, show everything anyway
+      setTimeout(function () { root.classList.add('anim-ready'); }, 3500);
+    })();
+  </script>
 
-  <!-- Styles -->
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/ibm-plex-sans-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/animated-backgrounds.css">
   <link rel="stylesheet" href="./css/animations.css">
   <link rel="stylesheet" href="./css/responsive.css">
-  <link rel="stylesheet" href="./css/animated-backgrounds.css">
 
-  <!-- GSAP -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script defer src="./js/vendor/gsap.min.js"></script>
+  <script defer src="./js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/theme.js"></script>
+  <script defer src="./js/main.js"></script>
+  <script defer src="./js/animations.js"></script>
+
+  <link rel="canonical" href="https://ankushchamatkar.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ankush Diwakar Chamatkar",
+  "alternateName": "Ankush Diwakar",
+  "jobTitle": "Senior Test Engineer",
+  "url": "https://ankushchamatkar.github.io/",
+  "image": "https://ankushchamatkar.github.io/assets/images/profile.jpg",
+  "email": "mailto:ankushchamatkar0041@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+  "sameAs": ["https://www.linkedin.com/in/ankushdiwakar-c-a10452248"],
+  "knowsAbout": ["Software Testing", "QA Automation", "Selenium", "Java", "TestNG", "API Testing", "Postman", "Playwright"]
+}
+</script>
+
 </head>
 
 <body>
-  <!-- PAGE LOADER -->
-  <div id="pageLoader" class="page-loader">
-    <div class="loader-content">
-      <div class="loader-icon">
-        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M30 5L35 15H25L30 5Z" class="loader-check" fill="currentColor" opacity="0.8" />
-          <circle cx="30" cy="30" r="20" stroke="currentColor" stroke-width="2" fill="none" opacity="0.6" />
-          <circle cx="30" cy="30" r="15" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.3" />
-        </svg>
-      </div>
-      <h1 class="loader-name">Ankush</h1>
-      <p class="loader-subtitle">Senior Test Engineer</p>
-      <div class="loader-status">
-        <span class="loader-dot"></span>
-        <span class="loader-text">Initializing Quality...</span>
-      </div>
-    </div>
-  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
 
   <!-- NAVIGATION -->
-  <nav class="navbar" id="navbar">
+  <header class="navbar" id="navbar">
     <div class="nav-container">
-      <div class="nav-logo">
-        <span class="logo-text">AD</span>
-      </div>
+      <a href="#home" class="nav-logo" aria-label="Ankush Diwakar, back to top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="logo-text">Ankush Diwakar</span>
+      </a>
 
-      <div class="nav-menu" id="navMenu">
-        <a href="#home" class="nav-link" data-section="home">Home</a>
-        <a href="#about" class="nav-link" data-section="about">About</a>
-        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
-        <a href="#automation" class="nav-link" data-section="automation">Automation</a>
-        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-        <a href="#learning" class="nav-link" data-section="learning">Learning</a>
-        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-        <a href="./assets/resume/resume.pdf" download="Ankush_Diwakar_Resume.pdf" class="nav-link">
-          Resume
-        </a>
-      </div>
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#automation" class="nav-link" data-section="automation">Automation</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#learning" class="nav-link" data-section="learning">Learning</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+        <div class="nav-menu-footer">
+          <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-resume="view">View resume</a>
+          <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" download="Ankush_Diwakar_Resume.pdf" class="btn btn-secondary" data-resume="download">Download PDF</a>
+        </div>
+      </nav>
 
       <div class="nav-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="10" cy="10" r="4" fill="currentColor" />
-            <path
-              d="M10 2V0M10 20V18M18 10H20M0 10H2M16.07 16.07L17.48 17.48M2.52 2.52L3.93 3.93M16.07 3.93L17.48 2.52M2.52 17.48L3.93 16.07"
-              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-          </svg>
+        <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary btn-sm nav-resume" data-resume="view">Resume</a>
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z" fill="currentColor"/></svg>
         </button>
-
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button class="icon-btn hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="main-content">
+  <main id="main" class="main-content">
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-      <div class="container">
-        <div class="hero-content">
-          <h1 class="hero-title" id="heroTitle">Ankush Diwakar</h1>
-          <h2 class="hero-subtitle">Senior Test Engineer</h2>
-          <p class="hero-description">QA Automation | Test Strategy | Quality Engineering</p>
-          <p class="hero-statement" id="heroStatement"></p>
+    <!-- HERO -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
 
-          <div class="hero-cta">
-            <a href="#experience" class="btn btn-primary">View Experience</a>
-            <a href="./assets/resume/resume.pdf" download="Ankush_Diwakar_Resume.pdf" class="btn btn-secondary">
-              📥 DOWNLOAD RESUME
+        <figure class="hero-photo" data-hero="photo">
+          <picture>
+            <source srcset="./assets/images/profile.webp" type="image/webp">
+            <img src="./assets/images/profile.jpg" alt="Ankush Diwakar, Senior Test Engineer" width="640" height="727" fetchpriority="high">
+          </picture>
+          <figcaption class="photo-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="heroLocation">Pune, India</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-text">
+          <h1 class="hero-name" id="heroTitle" data-hero="name">Ankush Diwakar</h1>
+          <p class="hero-role" data-hero="fade">Senior Test Engineer</p>
+          <p class="hero-typed" data-hero="fade" aria-live="off">
+            <span class="typed-prefix">I test with</span>
+            <span class="typed-text" id="typedText">Selenium + Java</span><span class="typed-caret" aria-hidden="true"></span>
+          </p>
+          <p class="hero-statement" id="heroStatement" data-hero="fade"></p>
+
+          <div class="hero-cta" data-hero="fade">
+            <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary" data-resume="view">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              View resume
             </a>
-            <a href="#contact" class="btn btn-secondary">Get In Touch</a>
-            <a href="https://www.linkedin.com/in/ankushdiwakar-c-a10452248" target="_blank" class="btn btn-secondary"
-              rel="noopener">LinkedIn</a>
+            <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" download="Ankush_Diwakar_Resume.pdf" class="btn btn-secondary" data-resume="download">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Download PDF
+            </a>
+            <a href="#contact" class="btn btn-ghost">Contact me</a>
+            <a href="https://www.linkedin.com/in/ankushdiwakar-c-a10452248" target="_blank" rel="noopener" class="btn btn-ghost btn-linkedin" aria-label="LinkedIn profile" data-link="linkedin">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              <span class="btn-label">LinkedIn</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero-visual">
-          <img src="./assets/images/hero.png" alt="Hero Image" class="hero-image">
+        <!-- Signature element: the profile as a passing test run -->
+        <div class="terminal" data-hero="terminal" role="img" aria-label="Test run summary: all profile checks passed, build success">
+          <div class="terminal-bar" aria-hidden="true">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="terminal-title">profile-suite</span>
+          </div>
+          <div class="terminal-body" id="terminalBody" aria-hidden="true"></div>
         </div>
       </div>
 
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span></span>
+      </a>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about">
+    <!-- ABOUT -->
+    <section id="about" class="about section">
       <div class="container">
-        <h2 class="section-title">About Me</h2>
+        <header class="section-head reveal">
+          <h2 class="section-title">About me</h2>
+          <p class="section-lede">Quality engineer who turns requirements into test strategy, and test strategy into automation.</p>
+        </header>
 
-        <div class="about-content">
-          <div class="about-text">
+        <div class="about-grid">
+          <div class="about-text reveal">
             <p class="about-description" id="aboutDescription"></p>
-            <div class="about-highlights" id="aboutHighlights"></div>
+            <ul class="check-list" id="aboutHighlights"></ul>
           </div>
 
-          <div class="about-stats">
-            <div class="stat-card">
-              <div class="stat-number" id="statExp">3+</div>
-              <div class="stat-label">Years Experience</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-number" id="statProjects">10+</div>
-              <div class="stat-label">Projects Delivered</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-number" id="statCompanies">4</div>
-              <div class="stat-label">Companies</div>
-            </div>
-            <div class="stat-card">
-              <div class="stat-number" id="statTestCases">500+</div>
-              <div class="stat-label">Test Cases</div>
-            </div>
-          </div>
+          <div class="about-stats" id="aboutStats"></div>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="experience">
+    <!-- EXPERIENCE -->
+    <section id="experience" class="experience section">
       <div class="container">
-        <h2 class="section-title">Professional Experience</h2>
-
-        <div class="timeline" id="experienceTimeline"></div>
+        <header class="section-head reveal">
+          <h2 class="section-title">Professional experience</h2>
+          <p class="section-lede">From QA trainee to Senior Test Engineer across product, media and platform teams.</p>
+        </header>
+        <ol class="timeline" id="experienceTimeline"></ol>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS SECTION -->
-    <section id="achievements" class="achievements">
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements" class="achievements section">
       <div class="container">
-        <h2 class="section-title">Key Achievements</h2>
-
-        <div class="achievements-grid" id="achievementsGrid"></div>
+        <header class="section-head reveal">
+          <h2 class="section-title">Key achievements</h2>
+          <p class="section-lede">Outcomes that mattered to the teams I worked with.</p>
+        </header>
+        <ul class="achievements-list" id="achievementsGrid"></ul>
       </div>
     </section>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="skills">
+    <!-- SKILLS -->
+    <section id="skills" class="skills section">
       <div class="container">
-        <h2 class="section-title">Technical Skills</h2>
+        <header class="section-head reveal">
+          <h2 class="section-title">Technical skills</h2>
+          <p class="section-lede">The tools I use every day, and the testing skills behind them.</p>
+        </header>
 
+        <h3 class="sub-title reveal">Tools I work with</h3>
+        <ul class="tools-grid" id="toolsGrid"></ul>
+
+        <h3 class="sub-title reveal">Skill areas</h3>
         <div class="skills-grid" id="skillsGrid"></div>
       </div>
     </section>
 
-    <!-- AUTOMATION EXPERTISE SECTION -->
-    <section id="automation" class="automation">
+    <!-- AUTOMATION -->
+    <section id="automation" class="automation section">
       <div class="container">
-        <h2 class="section-title">Automation Expertise</h2>
+        <header class="section-head reveal">
+          <h2 class="section-title">How I automate</h2>
+          <p class="section-lede">Every project follows the same pipeline, from strategy to a quality signal the team can trust.</p>
+        </header>
 
-        <div class="automation-flow">
-          <div class="flow-step">
-            <div class="flow-icon">📋</div>
-            <div class="flow-label">Test Strategy</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">✏️</div>
-            <div class="flow-label">Test Design</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">⚙️</div>
-            <div class="flow-label">Framework</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">🌐</div>
-            <div class="flow-label">UI + API</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">🔄</div>
-            <div class="flow-label">CI/CD</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">📊</div>
-            <div class="flow-label">Reporting</div>
-          </div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-step">
-            <div class="flow-icon">✅</div>
-            <div class="flow-label">Quality</div>
-          </div>
+        <div class="pipeline" id="pipeline">
+          <div class="pipeline-track" aria-hidden="true"><span class="pipeline-fill" id="pipelineFill"></span></div>
+          <ol class="pipeline-steps" id="pipelineSteps"></ol>
         </div>
 
-        <div class="testing-pyramid">
-          <div class="pyramid">
-            <div class="pyramid-layer layer-1">
-              <span>E2E Tests</span>
-            </div>
-            <div class="pyramid-layer layer-2">
-              <span>API & Integration</span>
-            </div>
-            <div class="pyramid-layer layer-3">
-              <span>Unit Tests</span>
-            </div>
+        <div class="pyramid-wrap">
+          <div class="pyramid" aria-label="Testing pyramid">
+            <div class="pyramid-layer layer-1"><span>E2E tests</span></div>
+            <div class="pyramid-layer layer-2"><span>API &amp; integration</span></div>
+            <div class="pyramid-layer layer-3"><span>Unit tests</span></div>
           </div>
-
-          <div class="pyramid-description">
-            <h3>Testing Pyramid Approach</h3>
-            <p>A balanced testing strategy ensuring comprehensive coverage at all levels of the application stack.</p>
+          <div class="pyramid-description reveal">
+            <h3>Testing pyramid approach</h3>
+            <p>A balanced strategy: many fast unit checks, a solid API and integration layer, and a focused set of end-to-end UI tests that cover the journeys users care about most.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="projects">
+    <!-- PROJECTS -->
+    <section id="projects" class="projects section">
       <div class="container">
-        <h2 class="section-title">Notable Projects</h2>
-
+        <header class="section-head reveal">
+          <h2 class="section-title">Notable projects</h2>
+          <p class="section-lede">Products I tested end to end, and how I approached them.</p>
+        </header>
         <div class="projects-grid" id="projectsGrid"></div>
       </div>
     </section>
 
-    <!-- LEARNING SECTION -->
-    <section id="learning" class="learning">
+    <!-- LEARNING + EDUCATION -->
+    <section id="learning" class="learning section">
       <div class="container">
-        <h2 class="section-title">Current Learning & Growth</h2>
-        <p class="section-subtitle">Continuously expanding expertise in modern automation technologies</p>
-
+        <header class="section-head reveal">
+          <h2 class="section-title">Learning &amp; growth</h2>
+          <p class="section-lede">What I'm adding to my automation toolkit right now.</p>
+        </header>
         <div class="learning-grid" id="learningGrid"></div>
+
+        <div id="education" class="education">
+          <h3 class="sub-title reveal">Education</h3>
+          <div class="education-grid" id="educationGrid"></div>
+        </div>
       </div>
     </section>
 
-    <!-- EDUCATION SECTION -->
-    <section id="education" class="education">
+    <!-- CONTACT -->
+    <section id="contact" class="contact section">
       <div class="container">
-        <h2 class="section-title">Education</h2>
+        <header class="section-head reveal">
+          <h2 class="section-title">Let's connect</h2>
+          <p class="section-lede">Building quality software, one test at a time. I'd love to hear how I can help your team ship with confidence.</p>
+        </header>
 
-        <div class="education-grid" id="educationGrid"></div>
-      </div>
-    </section>
+        <div class="contact-grid">
+          <ul class="contact-info" id="contactInfo"></ul>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="contact">
-      <div class="container">
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="section-subtitle">Building quality software, one test at a time</p>
-
-        <div class="contact-content">
-          <div class="contact-info" id="contactInfo"></div>
-
-          <div class="contact-cta">
-            <h3>Ready to Build Quality Together?</h3>
-            <p>I'm passionate about creating reliable, well-tested software. Let's connect and discuss how I can
-              contribute to your team's quality goals.</p>
+          <div class="contact-cta card reveal">
+            <h3>Hiring for QA or automation?</h3>
+            <p>Copy my email or connect on LinkedIn. My resume has the full details of my projects and tools.</p>
             <div class="contact-buttons">
-              <a href="mailto:ankushchamatkar0041@gmail.com" class="btn btn-primary">Send Email</a>
-              <a href="https://www.linkedin.com/in/ankushdiwakar-c-a10452248" target="_blank" class="btn btn-secondary"
-                rel="noopener">Connect on LinkedIn</a>
+              <button type="button" class="btn btn-primary" data-copy-key="email">Copy email</button>
+              <a href="https://www.linkedin.com/in/ankushdiwakar-c-a10452248" target="_blank" rel="noopener" class="btn btn-secondary" data-link="linkedin">Connect on LinkedIn</a>
+              <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" download="Ankush_Diwakar_Resume.pdf" class="btn btn-ghost" data-resume="download">Download resume</a>
             </div>
           </div>
         </div>
@@ -301,45 +313,34 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>Ankush Diwakar</h3>
-          <p>Senior Test Engineer</p>
-        </div>
-
-        <div class="footer-section">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-section">
-          <h4>Connect</h4>
-          <ul>
-            <li><a href="https://www.linkedin.com/in/ankushdiwakar-c-a10452248" target="_blank"
-                rel="noopener">LinkedIn</a></li>
-            <li><a href="mailto:ankushchamatkar0041@gmail.com">Email</a></li>
-          </ul>
-        </div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Ankush Diwakar</p>
+        <p class="footer-role">Senior Test Engineer, QA Automation</p>
       </div>
-
-      <div class="footer-bottom">
-        <p>&copy; 2024 Ankush. All rights reserved.</p>
-        <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="footer-social">
+        <a href="https://www.linkedin.com/in/ankushdiwakar-c-a10452248" target="_blank" rel="noopener" data-link="linkedin">LinkedIn</a>
+        <button type="button" class="footer-copy" data-copy-key="email">Copy email</button>
+        <a href="./assets/resume/Ankush_Diwakar_Resume.pdf" target="_blank" rel="noopener" data-resume="view">Resume</a>
       </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Ankush Diwakar. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script src="./js/data.js"></script>
-  <script src="./js/theme.js"></script>
-  <script src="./js/main.js"></script>
-  <script src="./js/animations.js"></script>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5m0 0l-6 6m6-6l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 
 </html>
